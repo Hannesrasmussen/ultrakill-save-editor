@@ -1,6 +1,6 @@
 {
 	"name": "ultrakill-save-editor-desktop",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"main": "main/bootstrap.cjs",
 	"scripts": {
 		"dev": "concurrently -k \"pnpm dev:renderer\" \"pnpm dev:electron\"",

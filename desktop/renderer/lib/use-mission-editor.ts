@@ -248,25 +248,27 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 		source: DecodedMissionProgress,
 		difficultyIndex: number,
 	): number {
-		return readDifficultyNumericField(source, [
-			'checkpointRestarts',
-			'checkpointRestartCount',
-			'restarts',
-			'restartCount',
-		], difficultyIndex);
+		return readDifficultyNumericField(
+			source,
+			[
+				'checkpointRestarts',
+				'checkpointRestartCount',
+				'restarts',
+				'restartCount',
+			],
+			difficultyIndex,
+		);
 	}
 
 	function hasCheatsEnabled(
 		source: DecodedMissionProgress,
 		difficultyIndex: number,
 	): boolean {
-		return readDifficultyBooleanField(source, [
-			'cheats',
-			'cheated',
-			'cheatsUsed',
-			'usedCheats',
-			'isCheated',
-		], difficultyIndex);
+		return readDifficultyBooleanField(
+			source,
+			['cheats', 'cheated', 'cheatsUsed', 'usedCheats', 'isCheated'],
+			difficultyIndex,
+		);
 	}
 
 	function applyMissionRank(
@@ -307,7 +309,8 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 		if (mission?.isKnown) {
 			for (const slot of targetSlots) {
 				const derived = getMissionRankFromStats(mission.code, nextData, slot);
-				ranks[slot] = derived === null ? -1 : RANK_VALUE_BY_FINAL_LABEL[derived];
+				ranks[slot] =
+					derived === null ? -1 : RANK_VALUE_BY_FINAL_LABEL[derived];
 			}
 		} else {
 			for (const slot of targetSlots) {
@@ -367,6 +370,75 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			majorAssists: data.majorAssists ?? [],
 			stats: data.stats ?? [],
 		});
+	}
+
+	function getExpectedSecretsAmount(
+		fileName: string,
+		data: DecodedMissionProgress,
+	): number {
+		const savedAmount = Math.max(0, data.secretsAmount ?? 0);
+		const savedFoundLength = Math.max(0, data.secretsFound?.length ?? 0);
+		const knownAmount = getMissionByFileName(fileName)?.secretCount;
+
+		return Math.max(savedAmount, savedFoundLength, knownAmount ?? 0);
+	}
+
+	function createSecretsFoundArray(
+		fileName: string,
+		data: DecodedMissionProgress,
+		value: boolean,
+	): boolean[] {
+		const secretsAmount = getExpectedSecretsAmount(fileName, data);
+		return Array.from({ length: secretsAmount }, () => value);
+	}
+
+	function getLevelIdFromFileName(fileName: string): number | null {
+		const match = /^lvl(\d+)progress\.bepis$/i.exec(fileName);
+		if (!match) {
+			return null;
+		}
+
+		const parsed = Number.parseInt(match[1], 10);
+		return Number.isFinite(parsed) ? parsed : null;
+	}
+
+	function getDifficultyProgressFileName(difficultyId: number): string {
+		return `difficulty${difficultyId}progress.bepis`;
+	}
+
+	function markPrimaryMissionUnlocked(
+		other: Record<string, unknown>,
+		levelId: number,
+	): Record<string, unknown> {
+		const targetLevelNum = levelId + 1;
+		const nextOther = { ...other };
+
+		for (const difficultyId of getTargetDifficultySlots()) {
+			const fileName = getDifficultyProgressFileName(difficultyId);
+			const current = nextOther[fileName];
+			const currentRecord =
+				current && typeof current === 'object' && !Array.isArray(current)
+					? (current as Record<string, unknown>)
+					: {};
+			const currentLevelNum =
+				typeof currentRecord.levelNum === 'number' ? currentRecord.levelNum : 0;
+
+			nextOther[fileName] = {
+				...currentRecord,
+				levelNum: Math.max(currentLevelNum, targetLevelNum),
+				difficulty:
+					typeof currentRecord.difficulty === 'number'
+						? currentRecord.difficulty
+						: difficultyId,
+				primeLevels: Array.isArray(currentRecord.primeLevels)
+					? currentRecord.primeLevels
+					: [0, 0, 0],
+				encores:
+					typeof currentRecord.encores === 'number' ? currentRecord.encores : 0,
+			};
+		}
+
+		return nextOther;
 	}
 
 	function decodeSecretMissionState(value: number) {
@@ -519,7 +591,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			const stats = getDisplayedStats(data);
 			const majorAssist = getDisplayedMajorAssist(data);
 			const secretsFoundCount = data.secretsFound?.filter(Boolean).length ?? 0;
-			const secretsAmount = data.secretsAmount ?? 0;
+			const secretsAmount = getExpectedSecretsAmount(mission.fileName, data);
 			const challengeCompleted = data.challenge ?? false;
 			const isModified =
 				serializeMissionProgress(data) !==
@@ -554,7 +626,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 				const majorAssist = getDisplayedMajorAssist(data);
 				const secretsFoundCount =
 					data.secretsFound?.filter(Boolean).length ?? 0;
-				const secretsAmount = data.secretsAmount ?? 0;
+				const secretsAmount = getExpectedSecretsAmount(fileName, data);
 				const challengeCompleted = data.challenge ?? false;
 				const isModified =
 					serializeMissionProgress(data) !==
@@ -662,7 +734,8 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			const ranks = normalizeRanks(nextData.ranks);
 			for (const slot of targetSlots) {
 				const derived = getMissionRankFromStats(mission.code, nextData, slot);
-				ranks[slot] = derived === null ? -1 : RANK_VALUE_BY_FINAL_LABEL[derived];
+				ranks[slot] =
+					derived === null ? -1 : RANK_VALUE_BY_FINAL_LABEL[derived];
 			}
 			nextData.ranks = ranks;
 		}
@@ -676,7 +749,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			return;
 		}
 
-		const secretsAmount = current.secretsAmount ?? 0;
+		const secretsAmount = getExpectedSecretsAmount(fileName, current);
 		const secretsFound = current.secretsFound
 			? [...current.secretsFound]
 			: Array.from({ length: secretsAmount }, () => false);
@@ -689,6 +762,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 
 		editableMissionData.value[fileName] = {
 			...current,
+			secretsAmount,
 			secretsFound,
 		};
 	}
@@ -699,10 +773,11 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			return;
 		}
 
-		const secretsAmount = current.secretsAmount ?? 0;
+		const secretsAmount = getExpectedSecretsAmount(fileName, current);
 
 		editableMissionData.value[fileName] = {
 			...current,
+			secretsAmount,
 			secretsFound: Array.from({ length: secretsAmount }, () => true),
 		};
 	}
@@ -713,10 +788,11 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			return;
 		}
 
-		const secretsAmount = current.secretsAmount ?? 0;
+		const secretsAmount = getExpectedSecretsAmount(fileName, current);
 
 		editableMissionData.value[fileName] = {
 			...current,
+			secretsAmount,
 			secretsFound: Array.from({ length: secretsAmount }, () => false),
 		};
 	}
@@ -807,7 +883,11 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 		let touchedMajorAssists = false;
 
 		for (const slot of targetSlots) {
-			const nextMissionRank = getMissionRankFromStats(mission.code, nextData, slot);
+			const nextMissionRank = getMissionRankFromStats(
+				mission.code,
+				nextData,
+				slot,
+			);
 			nextRanks[slot] =
 				nextMissionRank === null
 					? -1
@@ -833,12 +913,13 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 	}
 
 	function setAllMissionSecrets(value: boolean) {
-		mutateAllMissionProgress((missionData) => {
-			const secretsAmount = Math.max(0, missionData.secretsAmount ?? 0);
+		mutateAllMissionProgress((missionData, fileName) => {
+			const secretsAmount = getExpectedSecretsAmount(fileName, missionData);
 
 			return {
 				...missionData,
-				secretsFound: Array.from({ length: secretsAmount }, () => value),
+				secretsAmount,
+				secretsFound: createSecretsFoundArray(fileName, missionData, value),
 			};
 		});
 	}
@@ -851,13 +932,14 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 	}
 
 	function completeAllMissions() {
-		mutateAllMissionProgress((missionData) => {
-			const secretsAmount = Math.max(0, missionData.secretsAmount ?? 0);
+		mutateAllMissionProgress((missionData, fileName) => {
+			const secretsAmount = getExpectedSecretsAmount(fileName, missionData);
 
 			return {
 				...missionData,
 				challenge: true,
-				secretsFound: Array.from({ length: secretsAmount }, () => true),
+				secretsAmount,
+				secretsFound: createSecretsFoundArray(fileName, missionData, true),
 			};
 		});
 
@@ -875,6 +957,73 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			{ length: targetLength },
 			() => 2,
 		);
+	}
+
+	function applyMissionChangesToLoadedSave(): boolean {
+		const save = loadedSave.value;
+		if (!save) {
+			return false;
+		}
+
+		const nextLevels = { ...save.levels };
+		const nextSpecial = { ...save.special };
+		let nextOther = { ...save.other };
+		const loadedMissionFiles = {
+			...save.levels,
+			...save.special,
+		};
+
+		for (const [fileName, data] of Object.entries(editableMissionData.value)) {
+			const originalData = originalMissionData.value[fileName];
+			const isModified =
+				!originalData ||
+				serializeMissionProgress(data) !==
+					serializeMissionProgress(originalData);
+			const existsInSave = Object.hasOwn(loadedMissionFiles, fileName);
+
+			if (!existsInSave && !isModified) {
+				continue;
+			}
+
+			const levelId = getLevelIdFromFileName(fileName);
+			const targetGroup =
+				levelId !== null && levelId >= 100 ? nextSpecial : nextLevels;
+			targetGroup[fileName] = cloneMissionProgress(data);
+
+			if (levelId !== null && levelId > 0 && levelId < 100) {
+				nextOther = markPrimaryMissionUnlocked(nextOther, levelId);
+			}
+		}
+
+		const currentGeneral = (save.other['generalprogress.bepis'] ??
+			{}) as GeneralProgress;
+		const hasSecretMissionChanges =
+			JSON.stringify(editableSecretMissionValues.value) !==
+			JSON.stringify(originalSecretMissionValues.value);
+
+		if (hasSecretMissionChanges) {
+			nextOther['generalprogress.bepis'] = {
+				...currentGeneral,
+				secretMissions: [...editableSecretMissionValues.value],
+			};
+		}
+
+		loadedSave.value = {
+			...save,
+			levels: nextLevels,
+			special: nextSpecial,
+			other: nextOther,
+		};
+
+		originalMissionData.value = Object.fromEntries(
+			Object.entries(editableMissionData.value).map(([fileName, data]) => [
+				fileName,
+				cloneMissionProgress(data),
+			]),
+		);
+		originalSecretMissionValues.value = [...editableSecretMissionValues.value];
+
+		return true;
 	}
 
 	return {
@@ -897,5 +1046,6 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 		setAllMissionRanks,
 		setAllMissionSecrets,
 		setAllMissionChallenges,
+		applyMissionChangesToLoadedSave,
 	};
 }

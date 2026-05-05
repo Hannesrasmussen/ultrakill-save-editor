@@ -1,3 +1,5 @@
+"use strict";
+
 // preload/preload.ts
 var import_electron = require("electron");
 import_electron.contextBridge.exposeInMainWorld("api", {
@@ -6,7 +8,9 @@ import_electron.contextBridge.exposeInMainWorld("api", {
   scan: () => import_electron.ipcRenderer.invoke("scan-saves"),
   scanSaveFolder: (folderPath) => import_electron.ipcRenderer.invoke("scan-save-folder", folderPath),
   decode: (slotDirectory) => import_electron.ipcRenderer.invoke("decode-save", slotDirectory),
+  exportSave: (payload) => import_electron.ipcRenderer.invoke("export-save", payload),
   isUltrakillRunning: () => import_electron.ipcRenderer.invoke("is-ultrakill-running"),
+  launchUltrakill: () => import_electron.ipcRenderer.invoke("launch-ultrakill"),
   readPreferences: (slotDirectory) => import_electron.ipcRenderer.invoke("read-preferences", slotDirectory),
   writePreferences: (slotDirectory, data) => import_electron.ipcRenderer.invoke("write-preferences", slotDirectory, data),
   minimize: () => import_electron.ipcRenderer.send("window-minimize"),

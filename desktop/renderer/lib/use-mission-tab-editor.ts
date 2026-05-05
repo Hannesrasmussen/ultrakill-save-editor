@@ -27,6 +27,7 @@ export function useMissionTabEditor(options: {
     setAllMissionRanks,
     setAllMissionSecrets,
     setAllMissionChallenges,
+    applyMissionChangesToLoadedSave,
   } = useMissionEditor(options.selectedDifficultyId);
 
   function onMissionRankChanged(payload: {
@@ -122,5 +123,6 @@ export function useMissionTabEditor(options: {
     onSetAllMissionRanks,
     onSetAllMissionSecrets,
     onSetAllMissionChallenges,
+    applyMissionChangesToLoadedSave,
   };
 }

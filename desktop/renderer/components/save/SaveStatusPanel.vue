@@ -18,6 +18,7 @@ import {
   ChevronDown,
   ChevronUp,
   Layers,
+  Save,
   ShieldX,
 } from "lucide-vue-next";
 
@@ -36,6 +37,59 @@ const noJargon = computed(() => props.noJargon === true);
 const isAllDifficulties = computed(
   () => props.selectedDifficultyName === ALL_DIFFICULTIES_LABEL,
 );
+const exportApiIssues = computed(() => {
+  const issues: string[] = [];
+
+  if (typeof window.api.exportSave !== "function") {
+    issues.push("Export API is not loaded. Restart the desktop app.");
+  }
+
+  if (typeof window.api.launchUltrakill !== "function") {
+    issues.push("Launch verification API is not loaded. Restart the desktop app.");
+  }
+
+  return issues;
+});
+const exportValidationIssues = computed(
+  () =>
+    validation.value?.issues.filter((issue) =>
+      issue.code.startsWith("export."),
+    ) ?? [],
+);
+const exportErrorCount = computed(
+  () =>
+    exportValidationIssues.value.filter((issue) => issue.severity === "error")
+      .length + exportApiIssues.value.length,
+);
+const exportWarningCount = computed(
+  () =>
+    exportValidationIssues.value.filter((issue) => issue.severity === "warning")
+      .length,
+);
+const exportReadinessLabel = computed(() => {
+  if (exportErrorCount.value > 0) {
+    return "Blocked";
+  }
+
+  if (exportWarningCount.value > 0) {
+    return "Caution";
+  }
+
+  return "Ready";
+});
+const exportReadinessVariant = computed<
+  "default" | "secondary" | "destructive" | "outline"
+>(() => {
+  if (exportErrorCount.value > 0) {
+    return "destructive";
+  }
+
+  if (exportWarningCount.value > 0) {
+    return "secondary";
+  }
+
+  return "default";
+});
 
 const label = computed(() => {
   switch (validation.value?.health) {
@@ -110,7 +164,7 @@ const healthIcon = computed(() => {
     </CardHeader>
 
     <CardContent v-if="validation && isExpanded" class="space-y-3">
-      <div class="grid gap-3 lg:grid-cols-2">
+      <div class="grid gap-3 lg:grid-cols-3">
         <div class="rounded-lg border p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="inline-flex items-center gap-2">
@@ -164,6 +218,27 @@ const healthIcon = computed(() => {
             </span>
           </p>
         </div>
+
+        <div class="rounded-lg border p-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2">
+              <Save class="h-4 w-4 text-muted-foreground" />
+              <p class="text-sm font-medium">Export readiness</p>
+            </div>
+
+            <Badge :variant="exportReadinessVariant">
+              {{ exportReadinessLabel }}
+            </Badge>
+          </div>
+
+          <p class="mt-2 text-sm text-muted-foreground">
+            {{
+              exportErrorCount || exportWarningCount
+                ? `${exportErrorCount} blocker(s), ${exportWarningCount} caution(s)`
+                : "No predictable export issues."
+            }}
+          </p>
+        </div>
       </div>
 
       <Separator />
@@ -189,14 +264,35 @@ const healthIcon = computed(() => {
         </li>
       </ul>
 
+      <ul
+        v-if="exportApiIssues.length && !noJargon"
+        class="space-y-2 text-sm"
+      >
+        <li
+          v-for="issue in exportApiIssues"
+          :key="issue"
+          class="rounded-md border p-2"
+        >
+          <div class="flex items-center gap-2">
+            <Badge variant="destructive">Export</Badge>
+            <span class="text-muted-foreground">
+              {{ issue }}
+            </span>
+          </div>
+        </li>
+      </ul>
+
       <p
-        v-else-if="validation.issues.length && noJargon"
+        v-if="(validation.issues.length || exportApiIssues.length) && noJargon"
         class="text-sm text-muted-foreground"
       >
         Issues were found. Turn off No jargon mode to see technical details.
       </p>
 
-      <p v-else class="text-sm text-muted-foreground">
+      <p
+        v-else-if="!validation.issues.length && !exportApiIssues.length"
+        class="text-sm text-muted-foreground"
+      >
         {{
           noJargon ? "No issues detected." : "No structural issues detected."
         }}

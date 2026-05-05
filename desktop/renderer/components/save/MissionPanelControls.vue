@@ -71,7 +71,7 @@ const selectedDifficultyName = computed(() => {
 	);
 });
 
-function onDifficultyChange(value: string | number | null | undefined) {
+function onDifficultyChange(value: unknown) {
 	if (value === null || value === undefined) {
 		return;
 	}
@@ -300,7 +300,7 @@ function setAllSecrets(value: boolean) {
 		</Card>
 
 		<Card>
-			<CardContent class="space-y-4 pt-6">
+			<CardContent class="space-y-4">
 				<div class="flex items-center gap-2">
 					<Search class="h-4 w-4 text-muted-foreground" />
 					<SlidersHorizontal class="h-4 w-4 text-muted-foreground" />

@@ -64,6 +64,7 @@ function onSecretMissionScreenshotError() {
 							:src="activeSecretMissionScreenshot"
 							:alt="`${entry.code} screenshot`"
 							class="h-full w-full object-cover"
+							draggable="false"
 							@error="onSecretMissionScreenshotError"
 						/>
 
@@ -91,7 +92,9 @@ function onSecretMissionScreenshotError() {
 
 						<p class="text-xs text-muted-foreground">
 							{{
-								props.noJargon ? 'Secret mission progress' : 'Secret mission state'
+								props.noJargon
+									? 'Secret mission progress'
+									: 'Secret mission state'
 							}}
 						</p>
 

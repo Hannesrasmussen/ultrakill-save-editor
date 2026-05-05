@@ -458,12 +458,12 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'5-2': {
 		S: {
 			time: 270,
-			kills: 37,
+			kills: 43,
 			style: 10000,
 		},
 		A: {
 			time: 300,
-			kills: 33,
+			kills: 37,
 			style: 8500,
 		},
 		B: {
@@ -480,7 +480,7 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'5-3': {
 		S: {
 			time: 480,
-			kills: 120,
+			kills: 121,
 			style: 30000,
 		},
 		A: {
@@ -524,7 +524,7 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'6-1': {
 		S: {
 			time: 380,
-			kills: 91,
+			kills: 92,
 			style: 27500,
 		},
 		A: {
@@ -634,12 +634,12 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'7-4': {
 		S: {
 			time: 330,
-			kills: 32,
+			kills: 38,
 			style: 16500,
 		},
 		A: {
 			time: 360,
-			kills: 28,
+			kills: 32,
 			style: 15000,
 		},
 		B: {
@@ -678,12 +678,12 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'8-2': {
 		S: {
 			time: 540,
-			kills: 91,
+			kills: 93,
 			style: 30000,
 		},
 		A: {
 			time: 600,
-			kills: 86,
+			kills: 87,
 			style: 25000,
 		},
 		B: {
@@ -700,12 +700,12 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'8-3': {
 		S: {
 			time: 1050,
-			kills: 197,
+			kills: 198,
 			style: 74000,
 		},
 		A: {
 			time: 1110,
-			kills: 186,
+			kills: 188,
 			style: 69000,
 		},
 		B: {
@@ -744,12 +744,12 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'0-E': {
 		S: {
 			time: 570,
-			kills: 111,
+			kills: 112,
 			style: 48000,
 		},
 		A: {
 			time: 600,
-			kills: 105,
+			kills: 106,
 			style: 44000,
 		},
 		B: {
@@ -766,12 +766,12 @@ const MISSION_RANK_THRESHOLDS: Record<string, MissionRankThresholds> = {
 	'1-E': {
 		S: {
 			time: 460,
-			kills: 61,
+			kills: 64,
 			style: 40000,
 		},
 		A: {
 			time: 500,
-			kills: 57,
+			kills: 60,
 			style: 37500,
 		},
 		B: {

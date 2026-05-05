@@ -235,6 +235,7 @@ function onRankBadgeClick() {
 								:src="activeMissionScreenshot"
 								:alt="`${missionCode} screenshot`"
 								class="h-full w-full object-cover"
+								draggable="false"
 								@error="onMissionScreenshotError"
 							/>
 
@@ -264,7 +265,10 @@ function onRankBadgeClick() {
 								{{ missionName }}
 							</CardTitle>
 
-							<p v-if="props.noJargon" class="truncate text-xs text-muted-foreground">
+							<p
+								v-if="props.noJargon"
+								class="truncate text-xs text-muted-foreground"
+							>
 								Mission save entry
 							</p>
 

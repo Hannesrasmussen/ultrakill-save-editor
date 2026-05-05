@@ -30,6 +30,17 @@ interface DecodedSavePayload {
   other: Record<string, unknown>;
 }
 
+interface ExportSaveResult {
+  directory: string;
+  written: string[];
+  skipped: string[];
+}
+
+interface LaunchUltrakillResult {
+  launched: boolean;
+  running: boolean;
+}
+
 interface CliOutputEventPayload {
   command: string;
   args: string[];
@@ -52,7 +63,9 @@ declare global {
       scan: () => Promise<SaveScanResult>;
       scanSaveFolder: (folderPath: string) => Promise<SaveScanResult>;
       decode: (slotDirectory?: string) => Promise<DecodedSavePayload>;
+      exportSave: (payload: DecodedSavePayload) => Promise<ExportSaveResult>;
       isUltrakillRunning: () => Promise<boolean>;
+      launchUltrakill: () => Promise<LaunchUltrakillResult>;
       readPreferences: (
         slotDirectory?: string,
       ) => Promise<ReadPreferencesResult>;

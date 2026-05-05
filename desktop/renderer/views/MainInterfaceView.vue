@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, toRaw } from "vue";
 
-import { saveFolderPath } from "@/lib/app-state";
+import { loadedSave, saveFolderPath } from "@/lib/app-state";
 import {
   ALL_DIFFICULTIES_ID,
   ALL_DIFFICULTIES_LABEL,
@@ -16,7 +16,7 @@ import {
 import { useMissionTabEditor } from "@/lib/use-mission-tab-editor";
 import { useWeaponTabEditor } from "@/lib/use-weapon-tab-editor";
 
-import { Badge } from "@/components";
+import { Badge, Button } from "@/components";
 import Sidebar from "@/components/layout/Sidebar.vue";
 import MissionTab from "@/components/tabs/MissionTab.vue";
 import SettingsTab from "@/components/tabs/SettingsTab.vue";
@@ -25,6 +25,10 @@ import WeaponTab from "@/components/tabs/WeaponTab.vue";
 const activeSection = ref<MainSection>("missions");
 const saveStatusExpanded = ref(true);
 const selectedDifficultyId = ref<number>(2);
+const isExporting = ref(false);
+const isLaunching = ref(false);
+const exportStatusMessage = ref<string | null>(null);
+const exportErrorMessage = ref<string | null>(null);
 
 const difficulties = getAllDifficulties();
 
@@ -76,6 +80,7 @@ const {
   onSetAllMissionRanks,
   onSetAllMissionSecrets,
   onSetAllMissionChallenges,
+  applyMissionChangesToLoadedSave,
 } = useMissionTabEditor({
   selectedDifficultyId,
 });
@@ -107,6 +112,98 @@ function onUnlockAllWeapons() {
 function onEquipAllWeapons() {
   void equipEverything();
 }
+
+function getErrorMessage(error: unknown) {
+  if (error instanceof Error && error.message.trim()) {
+    return error.message.trim();
+  }
+
+  if (typeof error === "string" && error.trim()) {
+    return error.trim();
+  }
+
+  return "Unknown error.";
+}
+
+function createExportPayload() {
+  if (!loadedSave.value) {
+    return null;
+  }
+
+  return JSON.parse(JSON.stringify(toRaw(loadedSave.value))) as typeof loadedSave.value;
+}
+
+async function exportCurrentSave() {
+  if (!loadedSave.value) {
+    exportErrorMessage.value = "No Save loaded.";
+    return false;
+  }
+
+  if (typeof window.api.exportSave !== "function") {
+    exportErrorMessage.value =
+      "Export API is not loaded yet. Restart the desktop app so Electron reloads preload.js.";
+    return false;
+  }
+
+  exportStatusMessage.value = null;
+  exportErrorMessage.value = null;
+  isExporting.value = true;
+
+  try {
+    applyMissionChangesToLoadedSave();
+    const exportPayload = createExportPayload();
+    if (!exportPayload) {
+      exportErrorMessage.value = "No Save loaded.";
+      return false;
+    }
+
+    const result = await window.api.exportSave(exportPayload);
+    const skippedMessage = result.skipped.length
+      ? ` Skipped ${result.skipped.length} unsupported files.`
+      : "";
+    exportStatusMessage.value = `Exported ${result.written.length} files to ${result.directory}.${skippedMessage}`;
+    return true;
+  } catch (error) {
+    console.error(error);
+    exportErrorMessage.value = `Export failed: ${getErrorMessage(error)}`;
+    return false;
+  } finally {
+    isExporting.value = false;
+  }
+}
+
+async function onExportSave() {
+  await exportCurrentSave();
+}
+
+async function onExportAndLaunch() {
+  const exported = await exportCurrentSave();
+  if (!exported) {
+    return;
+  }
+
+  isLaunching.value = true;
+  exportErrorMessage.value = null;
+
+  try {
+    if (typeof window.api.launchUltrakill !== "function") {
+      exportErrorMessage.value =
+        "Launch API is not loaded yet. Restart the desktop app so Electron reloads preload.js.";
+      return;
+    }
+
+    const result = await window.api.launchUltrakill();
+    exportStatusMessage.value = result.running
+      ? "Exported, launched ULTRAKILL, and verified the game is running."
+      : "Exported and asked Steam to launch ULTRAKILL, but the process was not detected yet.";
+  } catch (error) {
+    console.error(error);
+    exportErrorMessage.value =
+      "Export finished, but launching ULTRAKILL through Steam failed.";
+  } finally {
+    isLaunching.value = false;
+  }
+}
 </script>
 
 <template>
@@ -132,13 +229,38 @@ function onEquipAllWeapons() {
             </p>
           </div>
 
-          <Badge
-            v-if="activeSection === 'missions' && hasUnsavedMissionChanges"
-            variant="secondary"
-          >
-            {{ modifiedEntryCount }} modified
-          </Badge>
+          <div class="flex flex-wrap items-center gap-2">
+            <Badge
+              v-if="activeSection === 'missions' && hasUnsavedMissionChanges"
+              variant="secondary"
+            >
+              {{ modifiedEntryCount }} modified
+            </Badge>
+
+            <Button
+              variant="outline"
+              :disabled="isExporting || isLaunching || !loadedSave"
+              @click="onExportSave"
+            >
+              {{ isExporting ? "Exporting..." : "Export Save" }}
+            </Button>
+
+            <Button
+              :disabled="isExporting || isLaunching || !loadedSave"
+              @click="onExportAndLaunch"
+            >
+              {{ isLaunching ? "Launching..." : "Export & Launch" }}
+            </Button>
+          </div>
         </div>
+
+        <p
+          v-if="exportStatusMessage || exportErrorMessage"
+          class="mt-3 break-all text-sm"
+          :class="exportErrorMessage ? 'text-red-400' : 'text-muted-foreground'"
+        >
+          {{ exportErrorMessage ?? exportStatusMessage }}
+        </p>
       </div>
 
       <div class="flex-1 overflow-auto p-6">

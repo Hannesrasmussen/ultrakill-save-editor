@@ -41,6 +41,7 @@ export interface UltrakillMissionDefinition {
 	fileName: string;
 	screenshotCandidates: string[];
 	isKnown: boolean;
+	secretCount?: number;
 }
 
 export interface SecretMissionDefinition {
@@ -60,6 +61,7 @@ type KnownMissionSeed = {
 	type: UltrakillMissionType;
 	group: UltrakillMissionGroup;
 	sortOrder: number;
+	secretCount?: number;
 };
 
 type SecretMissionSeed = {
@@ -101,6 +103,7 @@ function createKnownMissionDefinition(
 		sortOrder: seed.sortOrder,
 		fileName: `lvl${seed.id}progress.bepis`,
 		screenshotCandidates: getMissionScreenshotCandidates(seed.code),
+		secretCount: seed.secretCount,
 	};
 }
 
@@ -140,6 +143,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: preludeGroup,
 		sortOrder: 1,
+		secretCount: 5,
 	}),
 	2: createKnownMissionDefinition({
 		id: 2,
@@ -148,6 +152,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: preludeGroup,
 		sortOrder: 2,
+		secretCount: 5,
 	}),
 	3: createKnownMissionDefinition({
 		id: 3,
@@ -156,6 +161,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: preludeGroup,
 		sortOrder: 3,
+		secretCount: 5,
 	}),
 	4: createKnownMissionDefinition({
 		id: 4,
@@ -164,6 +170,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: preludeGroup,
 		sortOrder: 4,
+		secretCount: 5,
 	}),
 	5: createKnownMissionDefinition({
 		id: 5,
@@ -172,6 +179,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: preludeGroup,
 		sortOrder: 5,
+		secretCount: 0,
 	}),
 
 	6: createKnownMissionDefinition({
@@ -181,6 +189,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 101,
+		secretCount: 5,
 	}),
 	7: createKnownMissionDefinition({
 		id: 7,
@@ -189,6 +198,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 102,
+		secretCount: 5,
 	}),
 	8: createKnownMissionDefinition({
 		id: 8,
@@ -197,6 +207,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 103,
+		secretCount: 5,
 	}),
 	9: createKnownMissionDefinition({
 		id: 9,
@@ -205,6 +216,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 104,
+		secretCount: 0,
 	}),
 	10: createKnownMissionDefinition({
 		id: 10,
@@ -213,6 +225,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 105,
+		secretCount: 5,
 	}),
 	11: createKnownMissionDefinition({
 		id: 11,
@@ -221,6 +234,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 106,
+		secretCount: 5,
 	}),
 	12: createKnownMissionDefinition({
 		id: 12,
@@ -229,6 +243,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 107,
+		secretCount: 5,
 	}),
 	13: createKnownMissionDefinition({
 		id: 13,
@@ -237,6 +252,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 108,
+		secretCount: 0,
 	}),
 	14: createKnownMissionDefinition({
 		id: 14,
@@ -245,6 +261,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 109,
+		secretCount: 5,
 	}),
 	15: createKnownMissionDefinition({
 		id: 15,
@@ -253,6 +270,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act1Group,
 		sortOrder: 110,
+		secretCount: 0,
 	}),
 
 	16: createKnownMissionDefinition({
@@ -262,6 +280,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 201,
+		secretCount: 5,
 	}),
 	17: createKnownMissionDefinition({
 		id: 17,
@@ -270,6 +289,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 202,
+		secretCount: 5,
 	}),
 	18: createKnownMissionDefinition({
 		id: 18,
@@ -278,6 +298,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 203,
+		secretCount: 5,
 	}),
 	19: createKnownMissionDefinition({
 		id: 19,
@@ -286,6 +307,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 204,
+		secretCount: 0,
 	}),
 	20: createKnownMissionDefinition({
 		id: 20,
@@ -294,6 +316,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 205,
+		secretCount: 5,
 	}),
 	21: createKnownMissionDefinition({
 		id: 21,
@@ -302,6 +325,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 206,
+		secretCount: 5,
 	}),
 	22: createKnownMissionDefinition({
 		id: 22,
@@ -310,6 +334,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 207,
+		secretCount: 5,
 	}),
 	23: createKnownMissionDefinition({
 		id: 23,
@@ -318,6 +343,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 208,
+		secretCount: 0,
 	}),
 	24: createKnownMissionDefinition({
 		id: 24,
@@ -326,6 +352,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 209,
+		secretCount: 5,
 	}),
 	25: createKnownMissionDefinition({
 		id: 25,
@@ -334,6 +361,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act2Group,
 		sortOrder: 210,
+		secretCount: 0,
 	}),
 
 	26: createKnownMissionDefinition({
@@ -343,6 +371,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 301,
+		secretCount: 5,
 	}),
 	27: createKnownMissionDefinition({
 		id: 27,
@@ -351,6 +380,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 302,
+		secretCount: 5,
 	}),
 	28: createKnownMissionDefinition({
 		id: 28,
@@ -359,6 +389,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 303,
+		secretCount: 5,
 	}),
 	29: createKnownMissionDefinition({
 		id: 29,
@@ -367,6 +398,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 304,
+		secretCount: 0,
 	}),
 	30: createKnownMissionDefinition({
 		id: 30,
@@ -375,6 +407,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 305,
+		secretCount: 5,
 	}),
 	31: createKnownMissionDefinition({
 		id: 31,
@@ -383,6 +416,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 306,
+		secretCount: 5,
 	}),
 	32: createKnownMissionDefinition({
 		id: 32,
@@ -391,6 +425,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 307,
+		secretCount: 5,
 	}),
 	33: createKnownMissionDefinition({
 		id: 33,
@@ -399,6 +434,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primaryType,
 		group: act3Group,
 		sortOrder: 308,
+		secretCount: 0,
 	}),
 
 	100: createKnownMissionDefinition({
@@ -408,6 +444,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: encoreType,
 		group: encoreGroup,
 		sortOrder: 401,
+		secretCount: 0,
 	}),
 	101: createKnownMissionDefinition({
 		id: 101,
@@ -416,6 +453,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: encoreType,
 		group: encoreGroup,
 		sortOrder: 402,
+		secretCount: 0,
 	}),
 
 	666: createKnownMissionDefinition({
@@ -425,6 +463,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primeType,
 		group: primeGroup,
 		sortOrder: 501,
+		secretCount: 0,
 	}),
 	667: createKnownMissionDefinition({
 		id: 667,
@@ -433,6 +472,7 @@ const KNOWN_MISSION_REGISTRY: Record<
 		type: primeType,
 		group: primeGroup,
 		sortOrder: 502,
+		secretCount: 0,
 	}),
 };
 

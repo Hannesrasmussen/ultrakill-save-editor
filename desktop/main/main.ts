@@ -13,6 +13,9 @@ const PREFERENCES_WRITE_MAX_RETRIES = 8;
 const PREFERENCES_WRITE_BASE_DELAY_MS = 50;
 const UPDATE_CHECK_INTERVAL_MS = 1000 * 60 * 30;
 const UPDATE_REQUEST_TIMEOUT_MS = 10000;
+const LAUNCH_VERIFY_TIMEOUT_MS = 30000;
+const LAUNCH_VERIFY_INTERVAL_MS = 1000;
+const ULTRAKILL_STEAM_APP_URL = "steam://rungameid/1229490";
 const SLOT_DIRECTORY_PATTERN = /^Slot\d+$/i;
 const MISSION_PROGRESS_FILE_PATTERN = /^lvl(\d+)progress\.bepis$/i;
 const RELEASES_PAGE_URL =
@@ -377,6 +380,24 @@ interface SaveScanResult {
   slots: SaveSlotScanResult[];
 }
 
+interface DecodedSavePayload {
+  directory: string;
+  levels: Record<string, unknown>;
+  special: Record<string, unknown>;
+  other: Record<string, unknown>;
+}
+
+function isDecodedSavePayload(value: unknown): value is DecodedSavePayload {
+  return (
+    ensureRecord(value) &&
+    typeof value.directory === "string" &&
+    value.directory.trim().length > 0 &&
+    ensureRecord(value.levels) &&
+    ensureRecord(value.special) &&
+    ensureRecord(value.other)
+  );
+}
+
 function normalizePathForComparison(filePath: string): string {
   return path
     .resolve(filePath)
@@ -555,8 +576,46 @@ ipcMain.handle("decode-save", async (_event, slotDirectory?: string) => {
   });
 });
 
+ipcMain.handle("export-save", async (_event, payload?: unknown) => {
+  if (!isDecodedSavePayload(payload)) {
+    throw new Error("A decoded save payload is required to export.");
+  }
+
+  const tempDirectory = await fs.mkdtemp(
+    path.join(app.getPath("temp"), "ultrakill-save-editor-"),
+  );
+  const payloadPath = path.join(tempDirectory, "save.json");
+
+  try {
+    await fs.writeFile(payloadPath, JSON.stringify(payload, null, 2), "utf8");
+
+    const result = await runCli("encode-save", [payloadPath, payload.directory], (chunk) => {
+      emitCliOutput("encode-save", [payload.directory], chunk);
+    });
+
+    return result;
+  } finally {
+    await fs.rm(tempDirectory, { recursive: true, force: true });
+  }
+});
+
 ipcMain.handle("is-ultrakill-running", async () => {
   return isProcessRunning("ULTRAKILL.exe");
+});
+
+ipcMain.handle("launch-ultrakill", async () => {
+  await shell.openExternal(ULTRAKILL_STEAM_APP_URL);
+
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < LAUNCH_VERIFY_TIMEOUT_MS) {
+    if (await isProcessRunning("ULTRAKILL.exe")) {
+      return { launched: true, running: true };
+    }
+
+    await sleep(LAUNCH_VERIFY_INTERVAL_MS);
+  }
+
+  return { launched: true, running: false };
 });
 
 ipcMain.handle("read-preferences", async (_event, slotDirectory?: string) => {

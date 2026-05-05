@@ -35,6 +35,10 @@ const REQUIRED_OTHER_FILES = ['generalprogress.bepis'];
 
 const LEVEL_FILE_RE = /^lvl(\d+)progress\.bepis$/i;
 const DIFFICULTY_FILE_RE = /^difficulty(\d+)progress\.bepis$/i;
+const EXPORT_SUPPORTED_OTHER_FILES = new Set([
+	'generalprogress.bepis',
+	'cybergrindhighscore.bepis',
+]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -471,6 +475,74 @@ function validateOtherFiles(save: DecodedSave, issues: SaveIssue[]) {
 	}
 }
 
+function hasSafeExportFileName(file: string): boolean {
+	return (
+		file === file.trim() &&
+		file.length > 0 &&
+		file.toLowerCase().endsWith('.bepis') &&
+		!file.includes('/') &&
+		!file.includes('\\')
+	);
+}
+
+function isSupportedExportFile(
+	group: keyof Pick<DecodedSave, 'levels' | 'special' | 'other'>,
+	file: string,
+) {
+	if (group === 'levels' || group === 'special') {
+		return LEVEL_FILE_RE.test(file);
+	}
+
+	return (
+		EXPORT_SUPPORTED_OTHER_FILES.has(file.toLowerCase()) ||
+		DIFFICULTY_FILE_RE.test(file)
+	);
+}
+
+function validateExportReadiness(save: DecodedSave, issues: SaveIssue[]) {
+	const groups = [
+		['levels', save.levels],
+		['special', save.special],
+		['other', save.other],
+	] as const;
+
+	for (const [group, entries] of groups) {
+		for (const file of Object.keys(entries)) {
+			if (!hasSafeExportFileName(file)) {
+				pushIssue(
+					issues,
+					'error',
+					'export.file_name.invalid',
+					`Export cannot safely write this file name: ${file}`,
+					file,
+				);
+				continue;
+			}
+
+			if (!isSupportedExportFile(group, file)) {
+				pushIssue(
+					issues,
+					'warning',
+					'export.file.unsupported',
+					`Export will leave unsupported save file untouched: ${file}`,
+					file,
+				);
+			}
+		}
+	}
+
+	try {
+		JSON.stringify(save);
+	} catch {
+		pushIssue(
+			issues,
+			'error',
+			'export.payload.unserializable',
+			'Export payload cannot be serialized to JSON.',
+		);
+	}
+}
+
 export function validateSave(save: unknown): SaveValidationResult {
 	const issues: SaveIssue[] = [];
 
@@ -506,6 +578,7 @@ export function validateSave(save: unknown): SaveValidationResult {
 	validateDifficultyProgressFiles(decodedSave, issues);
 	validateLevelGroups(decodedSave, issues);
 	validateOtherFiles(decodedSave, issues);
+	validateExportReadiness(decodedSave, issues);
 
 	const errorCount = issues.filter(
 		(issue) => issue.severity === 'error',

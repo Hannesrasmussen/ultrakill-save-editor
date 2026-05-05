@@ -8,7 +8,14 @@ contextBridge.exposeInMainWorld("api", {
     ipcRenderer.invoke("scan-save-folder", folderPath),
   decode: (slotDirectory?: string) =>
     ipcRenderer.invoke("decode-save", slotDirectory),
+  exportSave: (payload: {
+    directory: string;
+    levels: Record<string, unknown>;
+    special: Record<string, unknown>;
+    other: Record<string, unknown>;
+  }) => ipcRenderer.invoke("export-save", payload),
   isUltrakillRunning: () => ipcRenderer.invoke("is-ultrakill-running"),
+  launchUltrakill: () => ipcRenderer.invoke("launch-ultrakill"),
   readPreferences: (slotDirectory?: string) =>
     ipcRenderer.invoke("read-preferences", slotDirectory),
   writePreferences: (slotDirectory: string, data: Record<string, unknown>) =>

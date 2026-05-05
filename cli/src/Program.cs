@@ -11,6 +11,7 @@ static class Program
         Console.WriteLine("  encode <input.json> <output.bepis>");
         Console.WriteLine("  scan");
         Console.WriteLine("  decode-save [slotDirectory]");
+        Console.WriteLine("  encode-save <input.json> [slotDirectory]");
     }
 
     static void Main(string[] args)
@@ -43,6 +44,10 @@ static class Program
                     SaveDecoder.Run(args);
                     break;
 
+                case "encode-save":
+                    SaveEncoder.Run(args);
+                    break;
+
                 default:
                     Console.WriteLine("Unknown command.");
                     Console.WriteLine();
@@ -54,6 +59,7 @@ static class Program
         {
             Console.Error.WriteLine("Error:");
             Console.Error.WriteLine(ex.Message);
+            Environment.ExitCode = 1;
         }
     }
 }
