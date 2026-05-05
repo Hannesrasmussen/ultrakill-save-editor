@@ -45,7 +45,9 @@ const exportApiIssues = computed(() => {
   }
 
   if (typeof window.api.launchUltrakill !== "function") {
-    issues.push("Launch verification API is not loaded. Restart the desktop app.");
+    issues.push(
+      "Launch verification API is not loaded. Restart the desktop app.",
+    );
   }
 
   return issues;
@@ -78,17 +80,17 @@ const exportReadinessLabel = computed(() => {
   return "Ready";
 });
 const exportReadinessVariant = computed<
-  "default" | "secondary" | "destructive" | "outline"
+  "default" | "secondary" | "destructive" | "outline" | "success" | "warning"
 >(() => {
   if (exportErrorCount.value > 0) {
     return "destructive";
   }
 
   if (exportWarningCount.value > 0) {
-    return "secondary";
+    return "warning";
   }
 
-  return "default";
+  return "success";
 });
 
 const label = computed(() => {
@@ -105,13 +107,13 @@ const label = computed(() => {
 });
 
 const healthBadgeVariant = computed<
-  "default" | "secondary" | "destructive" | "outline"
+  "default" | "secondary" | "destructive" | "outline" | "success" | "warning"
 >(() => {
   switch (validation.value?.health) {
     case "healthy":
-      return "default";
+      return "success";
     case "warning":
-      return "secondary";
+      return "warning";
     case "invalid":
       return "destructive";
     default:
@@ -134,7 +136,7 @@ const healthIcon = computed(() => {
 </script>
 
 <template>
-  <Card>
+  <Card class="border-emerald-400/20">
     <CardHeader class="space-y-1">
       <div class="flex items-start justify-between gap-3">
         <div class="space-y-1">
@@ -165,7 +167,7 @@ const healthIcon = computed(() => {
 
     <CardContent v-if="validation && isExpanded" class="space-y-3">
       <div class="grid gap-3 lg:grid-cols-3">
-        <div class="rounded-lg border p-3">
+        <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="inline-flex items-center gap-2">
               <component
@@ -189,14 +191,14 @@ const healthIcon = computed(() => {
           </p>
         </div>
 
-        <div class="rounded-lg border p-3">
+        <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="inline-flex items-center gap-2">
               <Layers class="h-4 w-4 text-muted-foreground" />
               <p class="text-sm font-medium">Mission profile</p>
             </div>
 
-            <Badge variant="outline">
+            <Badge variant="secondary">
               {{ props.selectedDifficultyName ?? "Unknown" }}
             </Badge>
           </div>
@@ -219,7 +221,7 @@ const healthIcon = computed(() => {
           </p>
         </div>
 
-        <div class="rounded-lg border p-3">
+        <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="inline-flex items-center gap-2">
               <Save class="h-4 w-4 text-muted-foreground" />
@@ -243,7 +245,10 @@ const healthIcon = computed(() => {
 
       <Separator />
 
-      <ul v-if="validation.issues.length && !noJargon" class="space-y-2 text-sm">
+      <ul
+        v-if="validation.issues.length && !noJargon"
+        class="space-y-2 text-sm"
+      >
         <li
           v-for="issue in validation.issues.slice(0, 6)"
           :key="`${issue.code}-${issue.file ?? ''}-${issue.field ?? ''}`"
@@ -251,9 +256,7 @@ const healthIcon = computed(() => {
         >
           <div class="flex items-center gap-2">
             <Badge
-              :variant="
-                issue.severity === 'error' ? 'destructive' : 'secondary'
-              "
+              :variant="issue.severity === 'error' ? 'destructive' : 'warning'"
             >
               {{ issue.severity === "error" ? "Error" : "Warning" }}
             </Badge>
@@ -264,10 +267,7 @@ const healthIcon = computed(() => {
         </li>
       </ul>
 
-      <ul
-        v-if="exportApiIssues.length && !noJargon"
-        class="space-y-2 text-sm"
-      >
+      <ul v-if="exportApiIssues.length && !noJargon" class="space-y-2 text-sm">
         <li
           v-for="issue in exportApiIssues"
           :key="issue"

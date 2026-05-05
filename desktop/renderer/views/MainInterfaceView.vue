@@ -21,6 +21,7 @@ import Sidebar from "@/components/layout/Sidebar.vue";
 import MissionTab from "@/components/tabs/MissionTab.vue";
 import SettingsTab from "@/components/tabs/SettingsTab.vue";
 import WeaponTab from "@/components/tabs/WeaponTab.vue";
+import { Rocket, Save } from "lucide-vue-next";
 
 const activeSection = ref<MainSection>("missions");
 const saveStatusExpanded = ref(true);
@@ -130,7 +131,9 @@ function createExportPayload() {
     return null;
   }
 
-  return JSON.parse(JSON.stringify(toRaw(loadedSave.value))) as typeof loadedSave.value;
+  return JSON.parse(
+    JSON.stringify(toRaw(loadedSave.value)),
+  ) as typeof loadedSave.value;
 }
 
 async function exportCurrentSave() {
@@ -216,15 +219,17 @@ async function onExportAndLaunch() {
       @update:active-section="activeSection = $event"
     />
 
-    <section class="flex min-w-0 flex-1 flex-col">
-      <div class="border-b px-6 py-4">
+    <section class="flex min-w-0 flex-1 flex-col bg-background">
+      <div
+        class="border-b border-border/80 bg-card/60 px-6 py-4 shadow-sm shadow-black/20"
+      >
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-2xl font-semibold tracking-tight">
+          <div class="max-w-3xl">
+            <h2 class="text-2xl font-bold tracking-tight text-foreground">
               {{ sectionTitle }}
             </h2>
 
-            <p class="mt-1 text-sm text-muted-foreground">
+            <p class="mt-1 text-sm leading-6 text-muted-foreground">
               {{ sectionDescription }}
             </p>
           </div>
@@ -232,23 +237,27 @@ async function onExportAndLaunch() {
           <div class="flex flex-wrap items-center gap-2">
             <Badge
               v-if="activeSection === 'missions' && hasUnsavedMissionChanges"
-              variant="secondary"
+              variant="edited"
             >
               {{ modifiedEntryCount }} modified
             </Badge>
 
             <Button
               variant="outline"
+              class="gap-2"
               :disabled="isExporting || isLaunching || !loadedSave"
               @click="onExportSave"
             >
+              <Save class="h-4 w-4" />
               {{ isExporting ? "Exporting..." : "Export Save" }}
             </Button>
 
             <Button
+              class="gap-2"
               :disabled="isExporting || isLaunching || !loadedSave"
               @click="onExportAndLaunch"
             >
+              <Rocket class="h-4 w-4" />
               {{ isLaunching ? "Launching..." : "Export & Launch" }}
             </Button>
           </div>
@@ -256,14 +265,18 @@ async function onExportAndLaunch() {
 
         <p
           v-if="exportStatusMessage || exportErrorMessage"
-          class="mt-3 break-all text-sm"
-          :class="exportErrorMessage ? 'text-red-400' : 'text-muted-foreground'"
+          class="mt-3 rounded-md border px-3 py-2 text-sm"
+          :class="
+            exportErrorMessage
+              ? 'border-red-400/50 bg-red-500/15 text-red-100'
+              : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-100'
+          "
         >
           {{ exportErrorMessage ?? exportStatusMessage }}
         </p>
       </div>
 
-      <div class="flex-1 overflow-auto p-6">
+      <div class="flex-1 overflow-auto bg-muted/20 p-6">
         <MissionTab
           v-if="activeSection === 'missions'"
           :show-save-status="editorSettings.showSaveStatus"

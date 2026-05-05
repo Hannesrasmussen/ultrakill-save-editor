@@ -13,6 +13,8 @@ import {
   appendCliOutput,
   installFrontendConsoleCapture,
 } from "@/lib/output-log-store";
+import { VERIFIED_GAME_VERSION } from "@/lib/game-version";
+import { Badge } from "@/components";
 
 const zoomPercent = ref(100);
 const isZoomMenuOpen = ref(false);
@@ -184,7 +186,12 @@ onUnmounted(() => {
         class="flex h-10 items-center justify-between border-b px-3 select-none"
         style="-webkit-app-region: drag"
       >
-        <div class="text-sm font-semibold">{{ appVersion }}</div>
+        <div class="flex min-w-0 items-center gap-2">
+          <div class="text-sm font-semibold">{{ appVersion }}</div>
+          <Badge variant="success" class="max-w-[42vw] truncate">
+            Verified for game version: {{ VERIFIED_GAME_VERSION }}
+          </Badge>
+        </div>
 
         <div
           class="flex items-center gap-1"
