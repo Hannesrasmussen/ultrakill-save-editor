@@ -10,7 +10,7 @@ import {
   Switch,
 } from "@/components";
 import type { SecretMissionEntry } from "@/lib/mission-editor-types";
-import { KeyRound, Lock, CheckCircle2 } from "lucide-vue-next";
+import { KeyRound, Lock, CheckCircle2 } from "@lucide/vue";
 
 const props = defineProps<{
   entry: SecretMissionEntry;

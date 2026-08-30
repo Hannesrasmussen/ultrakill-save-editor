@@ -7,6 +7,9 @@ settings:
 importers:
   .:
     dependencies:
+      "@lucide/vue":
+        specifier: ^1.37.0
+        version: 1.37.0(vue@3.5.29(typescript@5.9.3))
       "@vueuse/core":
         specifier: ^14.2.1
         version: 14.2.1(vue@3.5.29(typescript@5.9.3))
@@ -19,9 +22,6 @@ importers:
       electron:
         specifier: ^40.8.0
         version: 40.8.0
-      lucide-vue-next:
-        specifier: ^0.577.0
-        version: 0.577.0(vue@3.5.29(typescript@5.9.3))
       reka-ui:
         specifier: ^2.9.0
         version: 2.9.0(vue@3.5.29(typescript@5.9.3))
@@ -454,6 +454,14 @@ packages:
       {
         integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==,
       }
+
+  "@lucide/vue@1.37.0":
+    resolution:
+      {
+        integrity: sha512-outqiaDIgg8SUANr8q27cHB0V6vAOEB0CwEDe+fyVjSuCDAscVlplHH+cRld9nNNYQ5KJ6MBRmNMICpq42pXYw==,
+      }
+    peerDependencies:
+      vue: ">=3.0.1"
 
   "@rolldown/pluginutils@1.0.0-rc.2":
     resolution:
@@ -1769,14 +1777,6 @@ packages:
       }
     engines: { node: ">=8" }
 
-  lucide-vue-next@0.577.0:
-    resolution:
-      {
-        integrity: sha512-py05bAfv9SHVJqscbiOnjcnLlEmOffA58a+7XhZuFxrs6txe1E8VoR1ngWGTYO+9aVKABAz8l3ee3PqiQN9QPA==,
-      }
-    peerDependencies:
-      vue: ">=3.0.1"
-
   magic-string-ast@1.0.3:
     resolution:
       {
@@ -2584,6 +2584,10 @@ snapshots:
       "@jridgewell/resolve-uri": 3.1.2
       "@jridgewell/sourcemap-codec": 1.5.5
 
+  "@lucide/vue@1.37.0(vue@3.5.29(typescript@5.9.3))":
+    dependencies:
+      vue: 3.5.29(typescript@5.9.3)
+
   "@rolldown/pluginutils@1.0.0-rc.2": {}
 
   "@rollup/rollup-android-arm-eabi@4.59.0":
@@ -3338,10 +3342,6 @@ snapshots:
   lodash@4.17.23: {}
 
   lowercase-keys@2.0.0: {}
-
-  lucide-vue-next@0.577.0(vue@3.5.29(typescript@5.9.3)):
-    dependencies:
-      vue: 3.5.29(typescript@5.9.3)
 
   magic-string-ast@1.0.3:
     dependencies:

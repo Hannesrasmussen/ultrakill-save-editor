@@ -11,7 +11,7 @@ import {
   Input,
   Switch,
 } from "@/components";
-import { Zap } from "lucide-vue-next";
+import { Zap } from "@lucide/vue";
 import WeaponFamilyCard from "@/components/save/WeaponFamilyCard.vue";
 import {
   CONFIRMED_VANILLA_PROGRESS_FIELDS,

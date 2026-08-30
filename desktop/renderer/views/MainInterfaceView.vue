@@ -21,7 +21,7 @@ import Sidebar from "@/components/layout/Sidebar.vue";
 import MissionTab from "@/components/tabs/MissionTab.vue";
 import SettingsTab from "@/components/tabs/SettingsTab.vue";
 import WeaponTab from "@/components/tabs/WeaponTab.vue";
-import { Rocket, Save } from "lucide-vue-next";
+import { Rocket, Save } from "@lucide/vue";
 
 const activeSection = ref<MainSection>("missions");
 const saveStatusExpanded = ref(true);

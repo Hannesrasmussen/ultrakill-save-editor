@@ -7,7 +7,7 @@ import {
   FolderOpen,
   Sword,
   type LucideIcon,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 const props = defineProps<{
   activeSection: MainSection;

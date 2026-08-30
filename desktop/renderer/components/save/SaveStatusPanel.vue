@@ -20,7 +20,7 @@ import {
   Layers,
   Save,
   ShieldX,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 const props = defineProps<{
   selectedDifficultyName?: string;

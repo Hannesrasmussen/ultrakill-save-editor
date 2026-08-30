@@ -23,7 +23,7 @@ import {
   ShieldAlert,
   SlidersHorizontal,
   Zap,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 import {
   ALL_DIFFICULTIES_ID,
   ALL_DIFFICULTIES_LABEL,

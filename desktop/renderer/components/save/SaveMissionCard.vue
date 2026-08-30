@@ -32,7 +32,7 @@ import {
   RotateCcw,
   Shield,
   Skull,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 const props = defineProps<{
   entry: MissionEntry;
