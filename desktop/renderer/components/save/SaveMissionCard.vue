@@ -24,14 +24,7 @@ import {
 import {
   ChevronDown,
   ChevronRight,
-  FileCheck,
-  FileWarning,
-  KeyRound,
-  LandPlot,
   Pencil,
-  RotateCcw,
-  Shield,
-  Skull,
 } from "@lucide/vue";
 
 const props = defineProps<{
@@ -82,21 +75,6 @@ const typeLabel = computed(() => {
       return "Secret";
     default:
       return "Unknown";
-  }
-});
-
-const typeIcon = computed(() => {
-  switch (missionType.value) {
-    case "primary":
-      return LandPlot;
-    case "encore":
-      return RotateCcw;
-    case "prime":
-      return Skull;
-    case "secret":
-      return KeyRound;
-    default:
-      return Shield;
   }
 });
 
@@ -248,18 +226,11 @@ function onRankBadgeClick() {
             </div>
 
             <div class="min-w-0 flex-1 space-y-1.5">
-              <div class="flex items-center gap-2">
-                <component
-                  :is="typeIcon"
-                  class="h-4 w-4 shrink-0 text-muted-foreground"
-                />
-
-                <p
-                  class="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground"
-                >
-                  {{ missionCode }}
-                </p>
-              </div>
+              <p
+                class="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground"
+              >
+                {{ missionCode }}
+              </p>
 
               <CardTitle class="truncate text-base leading-tight">
                 {{ missionName }}
@@ -285,19 +256,15 @@ function onRankBadgeClick() {
                   :variant="entry.existsInSave ? 'success' : 'warning'"
                   class="shrink-0 whitespace-nowrap"
                 >
-                  <span class="inline-flex items-center gap-1">
-                    <FileCheck v-if="entry.existsInSave" class="h-3.5 w-3.5" />
-                    <FileWarning v-else class="h-3.5 w-3.5" />
-                    {{
-                      entry.existsInSave
-                        ? props.noJargon
-                          ? "In save files"
-                          : "Present"
-                        : props.noJargon
-                          ? "Missing save file"
-                          : "Missing file"
-                    }}
-                  </span>
+                  {{
+                    entry.existsInSave
+                      ? props.noJargon
+                        ? "In save files"
+                        : "Present"
+                      : props.noJargon
+                        ? "Missing save file"
+                        : "Missing file"
+                  }}
                 </Badge>
 
                 <Badge
@@ -305,12 +272,7 @@ function onRankBadgeClick() {
                   variant="edited"
                   class="shrink-0 whitespace-nowrap"
                 >
-                  <span
-                    class="inline-flex items-center gap-1 whitespace-nowrap"
-                  >
-                    <Pencil class="h-3.5 w-3.5" />
-                    Edited
-                  </span>
+                  Edited
                 </Badge>
               </div>
             </div>

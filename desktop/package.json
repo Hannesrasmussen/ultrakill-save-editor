@@ -7,12 +7,16 @@
 		"dev:renderer": "vite --host localhost --port 5173 --strictPort",
 		"dev:electron": "wait-on tcp:5173 && set VITE_DEV_SERVER_URL=http://localhost:5173&& electron ./main/bootstrap.cjs",
 		"build:preload": "esbuild preload/preload.ts --bundle --platform=node --external:electron --outfile=preload/preload.js",
-		"app": "electron ."
+		"app": "electron .",
+		"test:main": "tsx --test main/utils/*.test.ts"
 	},
 	"keywords": [],
 	"author": "",
 	"license": "ISC",
 	"packageManager": "pnpm@10.8.1",
+	"pnpm": {
+		"onlyBuiltDependencies": ["electron", "esbuild", "vue-demi"]
+	},
 	"dependencies": {
 		"@lucide/vue": "^1.37.0",
 		"@vueuse/core": "^14.2.1",

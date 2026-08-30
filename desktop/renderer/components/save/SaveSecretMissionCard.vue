@@ -10,7 +10,6 @@ import {
   Switch,
 } from "@/components";
 import type { SecretMissionEntry } from "@/lib/mission-editor-types";
-import { KeyRound, Lock, CheckCircle2 } from "@lucide/vue";
 
 const props = defineProps<{
   entry: SecretMissionEntry;
@@ -79,14 +78,11 @@ function onSecretMissionScreenshotError() {
           </div>
 
           <div class="min-w-0 flex-1 space-y-1.5">
-            <div class="flex items-center gap-2">
-              <KeyRound class="h-4 w-4 shrink-0 text-muted-foreground" />
-              <p
-                class="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground"
-              >
-                {{ entry.code }}
-              </p>
-            </div>
+            <p
+              class="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground"
+            >
+              {{ entry.code }}
+            </p>
 
             <CardTitle class="truncate text-base leading-tight">
               {{ entry.name }}
@@ -123,10 +119,7 @@ function onSecretMissionScreenshotError() {
         <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <Lock class="h-4 w-4 text-muted-foreground" />
-                <p class="text-sm font-medium">Unlocked</p>
-              </div>
+              <p class="text-sm font-medium">Unlocked</p>
 
               <p class="mt-1 text-xs text-muted-foreground">
                 {{
@@ -147,10 +140,7 @@ function onSecretMissionScreenshotError() {
         <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <CheckCircle2 class="h-4 w-4 text-muted-foreground" />
-                <p class="text-sm font-medium">Completed</p>
-              </div>
+              <p class="text-sm font-medium">Completed</p>
 
               <p class="mt-1 text-xs text-muted-foreground">
                 {{

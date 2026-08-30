@@ -6,6 +6,7 @@ import_electron.contextBridge.exposeInMainWorld("api", {
   ping: () => "pong",
   getPathForFile: (file) => import_electron.webUtils.getPathForFile(file),
   scan: () => import_electron.ipcRenderer.invoke("scan-saves"),
+  selectSaveFolder: (defaultPath) => import_electron.ipcRenderer.invoke("select-save-folder", defaultPath),
   scanSaveFolder: (folderPath) => import_electron.ipcRenderer.invoke("scan-save-folder", folderPath),
   decode: (slotDirectory) => import_electron.ipcRenderer.invoke("decode-save", slotDirectory),
   exportSave: (payload) => import_electron.ipcRenderer.invoke("export-save", payload),

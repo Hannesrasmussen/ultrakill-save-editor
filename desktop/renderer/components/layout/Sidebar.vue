@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { Badge, Button } from "@/components";
 import { MAIN_SECTION_ITEMS, type MainSection } from "@/lib/main-sections";
-import {
-  Cog,
-  Crosshair,
-  FolderOpen,
-  Sword,
-  type LucideIcon,
-} from "@lucide/vue";
 
 const props = defineProps<{
   activeSection: MainSection;
@@ -23,12 +16,6 @@ const emit = defineEmits<{
 function setActiveSection(value: MainSection) {
   emit("update:active-section", value);
 }
-
-const sectionIcons: Record<MainSection, LucideIcon> = {
-  missions: Crosshair,
-  weapons: Sword,
-  settings: Cog,
-};
 </script>
 
 <template>
@@ -66,7 +53,6 @@ const sectionIcons: Record<MainSection, LucideIcon> = {
           "
           @click="setActiveSection(section.id)"
         >
-          <component :is="sectionIcons[section.id]" class="h-4 w-4" />
           {{ section.label }}
         </Button>
       </nav>
@@ -77,7 +63,6 @@ const sectionIcons: Record<MainSection, LucideIcon> = {
         <p
           class="text-xs font-medium uppercase tracking-wide text-muted-foreground"
         >
-          <FolderOpen class="mr-1 inline h-3.5 w-3.5 align-text-bottom" />
           Loaded Save folder
         </p>
 

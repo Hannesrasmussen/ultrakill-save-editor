@@ -61,6 +61,7 @@ declare global {
       ping: () => string;
       getPathForFile: (file: File) => string;
       scan: () => Promise<SaveScanResult>;
+      selectSaveFolder: (defaultPath?: string) => Promise<string | null>;
       scanSaveFolder: (folderPath: string) => Promise<SaveScanResult>;
       decode: (slotDirectory?: string) => Promise<DecodedSavePayload>;
       exportSave: (payload: DecodedSavePayload) => Promise<ExportSaveResult>;

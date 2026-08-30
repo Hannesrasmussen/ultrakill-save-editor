@@ -17,8 +17,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Layers,
-  Save,
   ShieldX,
 } from "@lucide/vue";
 
@@ -193,10 +191,7 @@ const healthIcon = computed(() => {
 
         <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-2">
-            <div class="inline-flex items-center gap-2">
-              <Layers class="h-4 w-4 text-muted-foreground" />
-              <p class="text-sm font-medium">Mission profile</p>
-            </div>
+            <p class="text-sm font-medium">Mission profile</p>
 
             <Badge variant="secondary">
               {{ props.selectedDifficultyName ?? "Unknown" }}
@@ -223,10 +218,7 @@ const healthIcon = computed(() => {
 
         <div class="rounded-lg border border-border/80 bg-background/30 p-3">
           <div class="flex items-center justify-between gap-2">
-            <div class="inline-flex items-center gap-2">
-              <Save class="h-4 w-4 text-muted-foreground" />
-              <p class="text-sm font-medium">Export readiness</p>
-            </div>
+            <p class="text-sm font-medium">Export readiness</p>
 
             <Badge :variant="exportReadinessVariant">
               {{ exportReadinessLabel }}

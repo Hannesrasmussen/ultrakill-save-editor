@@ -18,14 +18,6 @@ import {
 	type MissionStatCategory,
 	type MissionStatRankLabel,
 } from '@/lib/mission-rank-requirements';
-import {
-	Clock3,
-	Flag,
-	KeyRound,
-	LandPlot,
-	RotateCcw,
-	Shield,
-} from '@lucide/vue';
 
 const props = defineProps<{
 	entry: MissionEntry;
@@ -141,10 +133,7 @@ function onStatRankSelect(
 		<div class="rounded-2xl border p-4">
 			<div class="flex items-center justify-between gap-3">
 				<div class="min-w-0">
-					<div class="flex items-center gap-2">
-						<Flag class="h-4 w-4 text-muted-foreground" />
-						<h3 class="text-sm font-semibold">Challenge</h3>
-					</div>
+					<h3 class="text-sm font-semibold">Challenge</h3>
 
 					<p class="mt-1 text-sm text-muted-foreground">
 						Mark the mission challenge as completed or incomplete.
@@ -161,10 +150,7 @@ function onStatRankSelect(
 		<div class="rounded-2xl border p-4">
 			<div class="flex items-center justify-between gap-3">
 				<div class="min-w-0">
-					<div class="flex items-center gap-2">
-						<Shield class="h-4 w-4 text-muted-foreground" />
-						<h3 class="text-sm font-semibold">Major Assists</h3>
-					</div>
+					<h3 class="text-sm font-semibold">Major Assists</h3>
 
 					<p class="mt-1 text-sm text-muted-foreground">
 						{{
@@ -188,12 +174,9 @@ function onStatRankSelect(
 			class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
 		>
 			<div>
-				<div class="flex items-center gap-2">
-					<KeyRound class="h-4 w-4 text-muted-foreground" />
-					<h3 class="text-sm font-semibold">
-						{{ props.noJargon ? 'Secrets' : 'Secret Flags' }}
-					</h3>
-				</div>
+				<h3 class="text-sm font-semibold">
+					{{ props.noJargon ? 'Secrets' : 'Secret Flags' }}
+				</h3>
 
 				<p class="mt-1 text-sm text-muted-foreground">
 					{{
@@ -278,10 +261,7 @@ function onStatRankSelect(
 
 	<div class="grid gap-4 sm:grid-cols-3">
 		<div class="rounded-2xl border p-4">
-			<div class="flex items-center gap-2">
-				<LandPlot class="h-4 w-4 text-muted-foreground" />
-				<p class="text-sm font-medium">Kills</p>
-			</div>
+			<p class="text-sm font-medium">Kills</p>
 
 			<p class="mt-2 text-lg font-semibold">
 				{{ formattedKills }}
@@ -303,10 +283,7 @@ function onStatRankSelect(
 		</div>
 
 		<div class="rounded-2xl border p-4">
-			<div class="flex items-center gap-2">
-				<RotateCcw class="h-4 w-4 text-muted-foreground" />
-				<p class="text-sm font-medium">Style</p>
-			</div>
+			<p class="text-sm font-medium">Style</p>
 
 			<p class="mt-2 text-lg font-semibold">
 				{{ formattedStyle }}
@@ -328,10 +305,7 @@ function onStatRankSelect(
 		</div>
 
 		<div class="rounded-2xl border p-4">
-			<div class="flex items-center gap-2">
-				<Clock3 class="h-4 w-4 text-muted-foreground" />
-				<p class="text-sm font-medium">Time</p>
-			</div>
+			<p class="text-sm font-medium">Time</p>
 
 			<p class="mt-2 text-lg font-semibold">
 				{{ formattedTime }}

@@ -26,6 +26,7 @@ import {
 const router = useRouter();
 
 const isScanning = ref(false);
+const isSelectingFolder = ref(false);
 const isImporting = ref(false);
 const isDraggingSaveFolder = ref(false);
 const dragDepth = ref(0);
@@ -302,6 +303,27 @@ async function onDropZoneDrop(event: DragEvent) {
 	await scanDroppedFolder(droppedPath);
 }
 
+async function browseForSaveFolder() {
+	errorMessage.value = null;
+	isSelectingFolder.value = true;
+
+	try {
+		const selectedPath = await window.api.selectSaveFolder(
+			detectedSaveFolder.value ?? undefined,
+		);
+		if (!selectedPath) {
+			return;
+		}
+
+		await scanDroppedFolder(selectedPath);
+	} catch (error) {
+		console.error(error);
+		errorMessage.value = 'Failed to open the save folder picker.';
+	} finally {
+		isSelectingFolder.value = false;
+	}
+}
+
 async function importSave() {
 	try {
 		if (!detectedSlots.value.length) {
@@ -474,11 +496,18 @@ onMounted(() => {
 				</p>
 			</CardContent>
 
-			<CardFooter class="justify-end">
+			<CardFooter class="justify-end gap-2">
 				<Button
 					variant="outline"
-					class="mr-2"
-					:disabled="isImporting || isScanning"
+					:disabled="isImporting || isScanning || isSelectingFolder"
+					@click="browseForSaveFolder"
+				>
+					{{ isSelectingFolder ? 'Choosing...' : 'Browse Folders' }}
+				</Button>
+
+				<Button
+					variant="outline"
+					:disabled="isImporting || isScanning || isSelectingFolder"
 					@click="scanSlots"
 				>
 					{{ isScanning ? 'Scanning...' : 'Rescan Slots' }}
@@ -486,7 +515,9 @@ onMounted(() => {
 
 				<Button
 					@click="importSave"
-					:disabled="isImporting || isScanning || !canImport"
+					:disabled="
+						isImporting || isScanning || isSelectingFolder || !canImport
+					"
 				>
 					{{ isImporting ? 'Importing...' : 'Import Save' }}
 				</Button>

@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
+import { parseCliJsonOutput } from "./cli-json";
 
 const cliExePath = path.resolve(
   process.cwd(),
@@ -64,7 +65,7 @@ export function runCli(
       }
 
       try {
-        resolve(JSON.parse(trimmedStdout));
+        resolve(parseCliJsonOutput(trimmedStdout));
       } catch {
         reject(
           new Error(

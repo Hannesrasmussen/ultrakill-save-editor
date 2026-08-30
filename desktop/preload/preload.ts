@@ -4,6 +4,8 @@ contextBridge.exposeInMainWorld("api", {
   ping: () => "pong",
   getPathForFile: (file: File) => webUtils.getPathForFile(file),
   scan: () => ipcRenderer.invoke("scan-saves"),
+  selectSaveFolder: (defaultPath?: string) =>
+    ipcRenderer.invoke("select-save-folder", defaultPath),
   scanSaveFolder: (folderPath: string) =>
     ipcRenderer.invoke("scan-save-folder", folderPath),
   decode: (slotDirectory?: string) =>

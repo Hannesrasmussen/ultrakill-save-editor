@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, shell } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import { execFile } from "node:child_process";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -559,6 +559,24 @@ ipcMain.handle("scan-saves", async () => {
   return runCli("scan", [], (chunk) => {
     emitCliOutput("scan", [], chunk);
   });
+});
+
+ipcMain.handle("select-save-folder", async (event, defaultPath?: string) => {
+  const ownerWindow = BrowserWindow.fromWebContents(event.sender);
+  const options: Electron.OpenDialogOptions = {
+    title: "Select ULTRAKILL Saves or Slot folder",
+    buttonLabel: "Select Folder",
+    properties: ["openDirectory"],
+    defaultPath:
+      typeof defaultPath === "string" && defaultPath.trim()
+        ? defaultPath
+        : undefined,
+  };
+  const result = ownerWindow
+    ? await dialog.showOpenDialog(ownerWindow, options)
+    : await dialog.showOpenDialog(options);
+
+  return result.canceled ? null : (result.filePaths[0] ?? null);
 });
 
 ipcMain.handle("scan-save-folder", async (_event, folderPath?: string) => {

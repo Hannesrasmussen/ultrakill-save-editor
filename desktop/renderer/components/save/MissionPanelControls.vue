@@ -18,10 +18,8 @@ import {
   Separator,
 } from "@/components";
 import {
-  Layers,
   Search,
   ShieldAlert,
-  SlidersHorizontal,
   Zap,
 } from "@lucide/vue";
 import {
@@ -153,7 +151,6 @@ function setAllSecrets(value: boolean) {
                   {{ props.noJargon ? "Difficulty" : "Difficulty Scope" }}
                 </p>
                 <Badge variant="warning">
-                  <Layers class="mr-1 h-3.5 w-3.5" />
                   {{ selectedDifficultyName }}
                 </Badge>
               </div>
@@ -301,11 +298,7 @@ function setAllSecrets(value: boolean) {
 
     <Card class="bg-card/80">
       <CardContent class="space-y-4">
-        <div class="flex items-center gap-2">
-          <Search class="h-4 w-4 text-muted-foreground" />
-          <SlidersHorizontal class="h-4 w-4 text-muted-foreground" />
-          <p class="text-sm font-medium">Search & Filters</p>
-        </div>
+        <p class="text-sm font-medium">Search & Filters</p>
 
         <div class="space-y-2">
           <label for="mission-search" class="text-sm font-medium">
