@@ -16,6 +16,7 @@ import {
 } from "@/components";
 import type { QuickMissionRank } from "@/components/save/mission-panel-types";
 import type { MissionEntry } from "@/lib/mission-editor-types";
+import { getMissionRankDisplayLabel } from "@/lib/mission-rank-values";
 import {
   hasMissionRankThresholds,
   type MissionStatCategory,
@@ -78,43 +79,9 @@ const typeLabel = computed(() => {
   }
 });
 
-const rankLabel = computed(() => {
-  const rank = props.entry.rank;
-
-  if (rank === null || rank === undefined || rank < 0) {
-    return "-";
-  }
-
-  if (props.entry.majorAssist && rank === 12) {
-    return "S";
-  }
-
-  if (rank === 12) {
-    return "P";
-  }
-
-  if (rank >= 4 && rank <= 6) {
-    return "S";
-  }
-
-  if (rank === 3) {
-    return "A";
-  }
-
-  if (rank === 2) {
-    return "B";
-  }
-
-  if (rank === 1) {
-    return "C";
-  }
-
-  if (rank === 0) {
-    return "D";
-  }
-
-  return "-";
-});
+const rankLabel = computed(() =>
+  getMissionRankDisplayLabel(props.entry.rank, props.entry.majorAssist),
+);
 
 const rankBadgeClass = computed(() => {
   if (props.entry.majorAssist && rankLabel.value !== "-") {

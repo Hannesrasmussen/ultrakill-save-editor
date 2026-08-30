@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+import { getMissionRankDisplayLabel } from '@/lib/mission-rank-values';
+
 const props = defineProps<{
 	rank: number | null;
 	majorAssist: boolean;
@@ -28,43 +30,9 @@ const metricGridClass = computed(() => {
 	return 'grid-cols-2';
 });
 
-const rankLabel = computed(() => {
-	const rank = props.rank;
-
-	if (rank === null || rank === undefined || rank < 0) {
-		return '-';
-	}
-
-	if (props.majorAssist && rank === 12) {
-		return 'S';
-	}
-
-	if (rank === 12) {
-		return 'P';
-	}
-
-	if (rank >= 4 && rank <= 6) {
-		return 'S';
-	}
-
-	if (rank === 3) {
-		return 'A';
-	}
-
-	if (rank === 2) {
-		return 'B';
-	}
-
-	if (rank === 1) {
-		return 'C';
-	}
-
-	if (rank === 0) {
-		return 'D';
-	}
-
-	return '-';
-});
+const rankLabel = computed(() =>
+	getMissionRankDisplayLabel(props.rank, props.majorAssist),
+);
 
 const rankBadgeClass = computed(() => {
 	if (props.majorAssist && rankLabel.value !== '-') {

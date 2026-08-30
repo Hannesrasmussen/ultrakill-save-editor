@@ -11,6 +11,10 @@ import {
 	type MissionStatRankLabel,
 } from '@/lib/mission-rank-requirements';
 import {
+	MISSION_RANK_VALUE_BY_LABEL,
+	RANK_NONE,
+} from '@/lib/mission-rank-values';
+import {
 	getKnownEncoreMissions,
 	getKnownPrimaryMissions,
 	getKnownPrimeMissions,
@@ -30,21 +34,6 @@ import type {
 
 type GeneralProgress = Record<string, unknown>;
 const DIFFICULTY_SLOT_COUNT = 6;
-const RANK_VALUE_BY_QUICK_LABEL: Record<QuickMissionRank, number> = {
-	D: 0,
-	C: 1,
-	B: 2,
-	A: 3,
-	P: 12,
-};
-const RANK_VALUE_BY_FINAL_LABEL: Record<MissionFinalRankLabel, number> = {
-	D: 0,
-	C: 1,
-	B: 2,
-	A: 3,
-	S: 4,
-	P: 12,
-};
 
 export function useMissionEditor(selectedDifficultyId: { value: number }) {
 	const editableMissionData = ref<Record<string, DecodedMissionProgress>>({});
@@ -57,7 +46,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 		levelId: number,
 	): DecodedMissionProgress {
 		return {
-			ranks: [-1, -1, -1, -1, -1, -1],
+			ranks: Array.from({ length: DIFFICULTY_SLOT_COUNT }, () => RANK_NONE),
 			secretsAmount: 0,
 			secretsFound: [],
 			challenge: false,
@@ -88,7 +77,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 		const normalized = ranks ? [...ranks] : [];
 
 		while (normalized.length < DIFFICULTY_SLOT_COUNT) {
-			normalized.push(-1);
+			normalized.push(RANK_NONE);
 		}
 
 		return normalized;
@@ -156,9 +145,9 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 	function getDisplayedRank(data: DecodedMissionProgress): number | null {
 		const slots = getTargetDifficultySlots();
 		const ranks = normalizeRanks(data.ranks);
-		const firstValue = ranks[slots[0]] ?? -1;
+		const firstValue = ranks[slots[0]] ?? RANK_NONE;
 
-		return slots.every((slot) => (ranks[slot] ?? -1) === firstValue)
+		return slots.every((slot) => (ranks[slot] ?? RANK_NONE) === firstValue)
 			? firstValue
 			: null;
 	}
@@ -310,11 +299,11 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			for (const slot of targetSlots) {
 				const derived = getMissionRankFromStats(mission.code, nextData, slot);
 				ranks[slot] =
-					derived === null ? -1 : RANK_VALUE_BY_FINAL_LABEL[derived];
+					derived === null ? RANK_NONE : MISSION_RANK_VALUE_BY_LABEL[derived];
 			}
 		} else {
 			for (const slot of targetSlots) {
-				ranks[slot] = RANK_VALUE_BY_QUICK_LABEL[rank];
+				ranks[slot] = MISSION_RANK_VALUE_BY_LABEL[rank];
 			}
 		}
 
@@ -735,7 +724,7 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			for (const slot of targetSlots) {
 				const derived = getMissionRankFromStats(mission.code, nextData, slot);
 				ranks[slot] =
-					derived === null ? -1 : RANK_VALUE_BY_FINAL_LABEL[derived];
+					derived === null ? RANK_NONE : MISSION_RANK_VALUE_BY_LABEL[derived];
 			}
 			nextData.ranks = ranks;
 		}
@@ -890,8 +879,8 @@ export function useMissionEditor(selectedDifficultyId: { value: number }) {
 			);
 			nextRanks[slot] =
 				nextMissionRank === null
-					? -1
-					: RANK_VALUE_BY_FINAL_LABEL[nextMissionRank];
+					? RANK_NONE
+					: MISSION_RANK_VALUE_BY_LABEL[nextMissionRank];
 
 			if (nextMissionRank === 'P') {
 				majorAssists[slot] = false;

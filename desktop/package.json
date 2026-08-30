@@ -8,7 +8,9 @@
 		"dev:electron": "wait-on tcp:5173 && set VITE_DEV_SERVER_URL=http://localhost:5173&& electron ./main/bootstrap.cjs",
 		"build:preload": "esbuild preload/preload.ts --bundle --platform=node --external:electron --outfile=preload/preload.js",
 		"app": "electron .",
-		"test:main": "tsx --test main/utils/*.test.ts"
+		"test": "pnpm run test:main && pnpm run test:renderer",
+		"test:main": "tsx --test main/utils/*.test.ts",
+		"test:renderer": "tsx --test renderer/lib/*.test.ts"
 	},
 	"keywords": [],
 	"author": "",
